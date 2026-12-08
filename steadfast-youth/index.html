@@ -1,6 +1,47 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="900"><title>Steadfast Youth | Classroom Display</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="900">
+<title>Youth Room Display</title>
 <style>
-:root{color-scheme:dark;--navy:#0b1930;--panel:#142744;--line:#314768;--blue:#59a7f5;--white:#f7faff;--muted:#bdcce1}*{box-sizing:border-box}body{margin:0;background:var(--navy);color:var(--white);font-family:Arial,Helvetica,sans-serif}.wrap{min-height:100vh;padding:2.5vw;display:grid;grid-template-columns:58% 42%;gap:1.6vw}.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:2.5vw;min-width:0}.eyebrow{font-size:clamp(18px,1.8vw,34px);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:800}h1{font-size:clamp(36px,4.4vw,84px);line-height:1.08;margin:1.2em 0 .35em}h2{font-size:clamp(28px,2.8vw,56px);margin:.45em 0}.sub{font-size:clamp(20px,2vw,38px);color:var(--muted)}.divider{height:2px;background:var(--line);margin:2.4vw 0}.verse{font-size:clamp(24px,2.5vw,48px);line-height:1.4}.ref{font-size:clamp(20px,1.8vw,36px);color:var(--blue);margin-top:1em;font-weight:bold}.calendar{background:#fff;border-radius:12px;overflow:auto;min-height:55vh;color:#222;padding:10px}.calendar #subsplash-embed-kdjnf5k{display:block}.note{color:var(--muted);font-size:clamp(15px,1.1vw,22px);margin-top:1em}@media(max-width:800px){.wrap{grid-template-columns:1fr;padding:18px}.card{padding:25px}.calendar{min-height:420px}}
-</style></head><body><main class="wrap"><section class="card"><div class="eyebrow">Youth Group · Weekly Lesson</div><h1 id="lesson-title">This Week's Lesson</h1><div class="sub" id="lesson-passage">Lesson Scripture to be added</div><div class="divider"></div><div class="eyebrow">KJV Memory Verse</div><div class="verse" id="verse-text">The memory verse will appear here when the current teen lesson is confirmed.</div><div class="ref" id="verse-reference"></div></section><section class="card"><div class="eyebrow">Youth Group</div><h2>Upcoming Events</h2><div class="calendar"><script id="subsplash-embed-kdjnf5k" type="text/javascript">var target=document.getElementById('subsplash-embed-kdjnf5k');var script=document.createElement('script');script.type='text/javascript';script.onload=function(){subsplashEmbed('+j3kr/lb/ca/+kdjnf5k?embed&branding','https://subsplash.com/','subsplash-embed-kdjnf5k');};script.src='https://dashboard.static.subsplash.com/production/web-client/external/embed-1.1.0.js';target.parentElement.insertBefore(script,target);</script></div><div class="note">Events provided by Subsplash. This display refreshes every 15 minutes.</div></section></main>
-<script>/* Update these four values to change the weekly lesson. */const lesson={title:"This Week's Lesson",passage:"Lesson Scripture to be added",verse:"The memory verse will appear here when the current teen lesson is confirmed.",reference:""};document.getElementById('lesson-title').textContent=lesson.title;document.getElementById('lesson-passage').textContent=lesson.passage;document.getElementById('verse-text').textContent=lesson.verse;document.getElementById('verse-reference').textContent=lesson.reference;</script></body></html>
+:root{--bg:#0b1930;--panel:#142744;--edge:#314768;--ink:#fff;--accent:#d9b76c}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:'Segoe UI',Calibri,'Trebuchet MS',sans-serif}
+main{min-height:100vh;display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);gap:1.6vw;padding:2.3vw}
+section{min-width:0;border:1px solid var(--edge);border-radius:18px;background:var(--panel);padding:3vw}
+.lesson{display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(48px,5.4vw,104px);line-height:1.08;letter-spacing:-.035em;margin:0 0 2.3rem;font-weight:750}
+.rule{height:3px;background:var(--accent);width:110px;margin-bottom:2.3rem}
+.verse{font-size:clamp(27px,2.65vw,51px);line-height:1.38;font-weight:400;letter-spacing:-.012em}
+.reference{margin-top:1.4rem;color:var(--accent);font-size:clamp(24px,2vw,40px);font-weight:700}
+h2{font-size:clamp(30px,2.8vw,54px);line-height:1.1;letter-spacing:-.02em;margin:0 0 1.5rem}
+.calendar{background:#fff;color:#1a1a1a;border-radius:12px;overflow:auto;min-height:65vh;padding:12px}
+@media(max-width:850px){main{grid-template-columns:1fr;padding:18px}section{padding:28px}.calendar{min-height:430px}}
+</style>
+</head>
+<body>
+<main>
+<section class="lesson">
+<h1>Don't Quit</h1>
+<div class="rule"></div>
+<div class="verse">Looking unto Jesus the author and finisher of our faith; who for the joy that was set before him endured the cross, despising the shame, and is set down at the right hand of the throne of God.</div>
+<div class="reference">Hebrews 12:2 · KJV</div>
+</section>
+<section>
+<h2>Upcoming Events</h2>
+<div class="calendar">
+<script id="subsplash-embed-kdjnf5k" type="text/javascript">
+var target=document.getElementById('subsplash-embed-kdjnf5k');
+var script=document.createElement('script');
+script.type='text/javascript';
+script.onload=function(){subsplashEmbed('+j3kr/lb/ca/+kdjnf5k?embed&branding','https://subsplash.com/','subsplash-embed-kdjnf5k');};
+script.src='https://dashboard.static.subsplash.com/production/web-client/external/embed-1.1.0.js';
+target.parentElement.insertBefore(script,target);
+</script>
+</div>
+</section>
+</main>
+</body>
+</html>
