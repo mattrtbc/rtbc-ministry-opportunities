@@ -1,47 +1,233 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="900">
-<title>Youth Room Display</title>
-<style>
-:root{--bg:#0b1930;--panel:#142744;--edge:#314768;--ink:#fff;--accent:#d9b76c}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:'Segoe UI',Calibri,'Trebuchet MS',sans-serif}
-main{min-height:100vh;display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);gap:1.6vw;padding:2.3vw}
-section{min-width:0;border:1px solid var(--edge);border-radius:18px;background:var(--panel);padding:3vw}
-.lesson{display:flex;flex-direction:column;justify-content:center}
-h1{font-size:clamp(48px,5.4vw,104px);line-height:1.08;letter-spacing:-.035em;margin:0 0 2.3rem;font-weight:750}
-.rule{height:3px;background:var(--accent);width:110px;margin-bottom:2.3rem}
-.verse{font-size:clamp(27px,2.65vw,51px);line-height:1.38;font-weight:400;letter-spacing:-.012em}
-.reference{margin-top:1.4rem;color:var(--accent);font-size:clamp(24px,2vw,40px);font-weight:700}
-h2{font-size:clamp(30px,2.8vw,54px);line-height:1.1;letter-spacing:-.02em;margin:0 0 1.5rem}
-.calendar{background:#fff;color:#1a1a1a;border-radius:12px;overflow:auto;min-height:65vh;padding:12px}
-@media(max-width:850px){main{grid-template-columns:1fr;padding:18px}section{padding:28px}.calendar{min-height:430px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="900">
+  <title>Steadfast Youth | Youth Room Display</title>
+
+  <style>
+    :root {
+      --navy: #07172e;
+      --navy-light: #102a4c;
+      --electric: #087bff;
+      --white: #ffffff;
+      --muted: #d6e5f7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--navy);
+      color: var(--white);
+      font-family: "Arial Black", "Arial", sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(
+          ellipse at 15% 20%,
+          #123b72 0%,
+          transparent 48%
+        ),
+        var(--navy);
+    }
+
+    main {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+      gap: 1.5vw;
+      padding: 2vw;
+    }
+
+    section {
+      min-width: 0;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .lesson {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4vw;
+      background: linear-gradient(
+        145deg,
+        #102a4c 0%,
+        #07172e 100%
+      );
+      border: 2px solid #1d4d84;
+    }
+
+    .lesson::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 9px;
+      background: var(--electric);
+    }
+
+    h1 {
+      margin: 0 0 1.6rem;
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: clamp(68px, 7.4vw, 145px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .accent {
+      width: 125px;
+      height: 7px;
+      background: var(--electric);
+      margin-bottom: 2rem;
+      border-radius: 5px;
+      box-shadow: 0 0 18px rgba(8,123,255,.5);
+    }
+
+    .verse {
+      font-family: Arial, sans-serif;
+      font-size: clamp(30px, 2.75vw, 55px);
+      font-weight: 600;
+      line-height: 1.36;
+      color: var(--white);
+    }
+
+    .reference {
+      margin-top: 2rem;
+      color: #51a7ff;
+      font-family: "Arial Black", Arial, sans-serif;
+      font-size: clamp(25px, 2.2vw, 44px);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .035em;
+    }
+
+    .events {
+      padding: 2.5vw;
+      background: var(--navy-light);
+      border: 2px solid #1d4d84;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h2 {
+      margin: 0 0 1.5rem;
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: clamp(43px, 4vw, 76px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: .015em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    h2 span {
+      color: #51a7ff;
+    }
+
+    .calendar {
+      flex: 1;
+      min-height: 60vh;
+      padding: 12px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #172238;
+      overflow: auto;
+    }
+
+    @media (max-width: 850px) {
+      main {
+        grid-template-columns: 1fr;
+        padding: 18px;
+        gap: 18px;
+      }
+
+      .lesson, .events {
+        padding: 30px;
+      }
+
+      h1 {
+        font-size: clamp(55px, 11vw, 95px);
+      }
+
+      .verse {
+        font-size: clamp(26px, 5vw, 42px);
+      }
+
+      .calendar {
+        min-height: 450px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<main>
-<section class="lesson">
-<h1>Don't Quit</h1>
-<div class="rule"></div>
-<div class="verse">Looking unto Jesus the author and finisher of our faith; who for the joy that was set before him endured the cross, despising the shame, and is set down at the right hand of the throne of God.</div>
-<div class="reference">Hebrews 12:2 · KJV</div>
-</section>
-<section>
-<h2>Upcoming Events</h2>
-<div class="calendar">
-<script id="subsplash-embed-kdjnf5k" type="text/javascript">
-var target=document.getElementById('subsplash-embed-kdjnf5k');
-var script=document.createElement('script');
-script.type='text/javascript';
-script.onload=function(){subsplashEmbed('+j3kr/lb/ca/+kdjnf5k?embed&branding','https://subsplash.com/','subsplash-embed-kdjnf5k');};
-script.src='https://dashboard.static.subsplash.com/production/web-client/external/embed-1.1.0.js';
-target.parentElement.insertBefore(script,target);
-</script>
-</div>
-</section>
-</main>
+  <main>
+
+    <section class="lesson">
+      <h1>Don't Quit</h1>
+
+      <div class="accent"></div>
+
+      <div class="verse">
+        Looking unto Jesus the author and finisher
+        of our faith; who for the joy that was set
+        before him endured the cross, despising
+        the shame, and is set down at the right
+        hand of the throne of God.
+      </div>
+
+      <div class="reference">
+        Hebrews 12:2 · KJV
+      </div>
+    </section>
+
+    <section class="events">
+      <h2>Upcoming <span>Events</span></h2>
+
+      <div class="calendar">
+        <script
+          id="subsplash-embed-kdjnf5k"
+          type="text/javascript">
+
+          var target = document.getElementById(
+            "subsplash-embed-kdjnf5k"
+          );
+
+          var script = document.createElement("script");
+          script.type = "text/javascript";
+
+          script.onload = function() {
+            subsplashEmbed(
+              "+j3kr/lb/ca/+kdjnf5k?embed&branding",
+              "https://subsplash.com/",
+              "subsplash-embed-kdjnf5k"
+            );
+          };
+
+          script.src =
+            "https://dashboard.static.subsplash.com/production/web-client/external/embed-1.1.0.js";
+
+          target.parentElement.insertBefore(
+            script,
+            target
+          );
+        </script>
+      </div>
+    </section>
+
+  </main>
 </body>
 </html>
