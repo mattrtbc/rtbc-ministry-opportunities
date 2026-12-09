@@ -1,233 +1,49 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="900">
-  <title>Steadfast Youth | Youth Room Display</title>
-
-  <style>
-    :root {
-      --navy: #07172e;
-      --navy-light: #102a4c;
-      --electric: #087bff;
-      --white: #ffffff;
-      --muted: #d6e5f7;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      margin: 0;
-      min-height: 100%;
-      background: var(--navy);
-      color: var(--white);
-      font-family: "Arial Black", "Arial", sans-serif;
-    }
-
-    body {
-      background:
-        radial-gradient(
-          ellipse at 15% 20%,
-          #123b72 0%,
-          transparent 48%
-        ),
-        var(--navy);
-    }
-
-    main {
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
-      gap: 1.5vw;
-      padding: 2vw;
-    }
-
-    section {
-      min-width: 0;
-      border-radius: 18px;
-      overflow: hidden;
-    }
-
-    .lesson {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 4vw;
-      background: linear-gradient(
-        145deg,
-        #102a4c 0%,
-        #07172e 100%
-      );
-      border: 2px solid #1d4d84;
-    }
-
-    .lesson::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 9px;
-      background: var(--electric);
-    }
-
-    h1 {
-      margin: 0 0 1.6rem;
-      font-family: Impact, "Arial Black", sans-serif;
-      font-size: clamp(68px, 7.4vw, 145px);
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: 0.01em;
-      text-transform: uppercase;
-      color: var(--white);
-    }
-
-    .accent {
-      width: 125px;
-      height: 7px;
-      background: var(--electric);
-      margin-bottom: 2rem;
-      border-radius: 5px;
-      box-shadow: 0 0 18px rgba(8,123,255,.5);
-    }
-
-    .verse {
-      font-family: Arial, sans-serif;
-      font-size: clamp(30px, 2.75vw, 55px);
-      font-weight: 600;
-      line-height: 1.36;
-      color: var(--white);
-    }
-
-    .reference {
-      margin-top: 2rem;
-      color: #51a7ff;
-      font-family: "Arial Black", Arial, sans-serif;
-      font-size: clamp(25px, 2.2vw, 44px);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: .035em;
-    }
-
-    .events {
-      padding: 2.5vw;
-      background: var(--navy-light);
-      border: 2px solid #1d4d84;
-      display: flex;
-      flex-direction: column;
-    }
-
-    h2 {
-      margin: 0 0 1.5rem;
-      font-family: Impact, "Arial Black", sans-serif;
-      font-size: clamp(43px, 4vw, 76px);
-      font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: .015em;
-      text-transform: uppercase;
-      color: var(--white);
-    }
-
-    h2 span {
-      color: #51a7ff;
-    }
-
-    .calendar {
-      flex: 1;
-      min-height: 60vh;
-      padding: 12px;
-      border-radius: 12px;
-      background: #ffffff;
-      color: #172238;
-      overflow: auto;
-    }
-
-    @media (max-width: 850px) {
-      main {
-        grid-template-columns: 1fr;
-        padding: 18px;
-        gap: 18px;
-      }
-
-      .lesson, .events {
-        padding: 30px;
-      }
-
-      h1 {
-        font-size: clamp(55px, 11vw, 95px);
-      }
-
-      .verse {
-        font-size: clamp(26px, 5vw, 42px);
-      }
-
-      .calendar {
-        min-height: 450px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="900">
+<title>Steadfast Youth | Youth Room Display</title>
+<style>
+:root{--navy:#07172e;--panel:#102a4c;--blue:#087bff;--white:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:var(--navy);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+main{height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);gap:1.2vw;padding:1.5vw;overflow:hidden}
+section{min-width:0;min-height:0;border:2px solid #1d4d84;border-radius:16px;background:var(--panel);overflow:hidden}
+.lesson{padding:3vw 3.2vw;display:block;border-top:8px solid var(--blue)}
+h1{font-family:Impact,'Arial Black',Arial,sans-serif;font-size:clamp(46px,5.5vw,106px);line-height:1.05;letter-spacing:.01em;margin:0 0 1.3vw;text-transform:uppercase;font-weight:900}
+.accent{height:6px;width:95px;background:var(--blue);margin:0 0 1.5vw}
+.verse{font-family:Arial,Helvetica,sans-serif;font-size:clamp(23px,2.25vw,43px);line-height:1.3;font-weight:600;margin:0;overflow-wrap:break-word}
+.reference{color:#51a7ff;font-size:clamp(21px,1.8vw,34px);font-weight:800;margin-top:1.4vw;text-transform:uppercase}
+.events{padding:2vw;display:flex;flex-direction:column}
+h2{font-family:Impact,'Arial Black',Arial,sans-serif;font-size:clamp(36px,3.5vw,68px);line-height:1.05;margin:0 0 1.2vw;text-transform:uppercase;font-weight:900}
+h2 span{color:#51a7ff}
+.calendar{flex:1;min-height:0;background:#fff;color:#172238;border-radius:10px;padding:10px;overflow:auto}
+@media(max-width:850px){main{height:auto;min-height:100vh;display:block;overflow:visible;padding:16px}section{margin-bottom:16px}.lesson,.events{padding:26px}h1{font-size:clamp(48px,9vw,82px);margin-bottom:18px}.accent{margin-bottom:20px}.verse{font-size:clamp(24px,4.5vw,36px)}.reference{margin-top:20px}.calendar{min-height:430px}h2{font-size:clamp(38px,7vw,60px)}}
+</style>
 </head>
-
 <body>
-  <main>
-
-    <section class="lesson">
-      <h1>Don't Quit</h1>
-
-      <div class="accent"></div>
-
-      <div class="verse">
-        Looking unto Jesus the author and finisher
-        of our faith; who for the joy that was set
-        before him endured the cross, despising
-        the shame, and is set down at the right
-        hand of the throne of God.
-      </div>
-
-      <div class="reference">
-        Hebrews 12:2 · KJV
-      </div>
-    </section>
-
-    <section class="events">
-      <h2>Upcoming <span>Events</span></h2>
-
-      <div class="calendar">
-        <script
-          id="subsplash-embed-kdjnf5k"
-          type="text/javascript">
-
-          var target = document.getElementById(
-            "subsplash-embed-kdjnf5k"
-          );
-
-          var script = document.createElement("script");
-          script.type = "text/javascript";
-
-          script.onload = function() {
-            subsplashEmbed(
-              "+j3kr/lb/ca/+kdjnf5k?embed&branding",
-              "https://subsplash.com/",
-              "subsplash-embed-kdjnf5k"
-            );
-          };
-
-          script.src =
-            "https://dashboard.static.subsplash.com/production/web-client/external/embed-1.1.0.js";
-
-          target.parentElement.insertBefore(
-            script,
-            target
-          );
-        </script>
-      </div>
-    </section>
-
-  </main>
+<main>
+<section class="lesson">
+<h1>Don't Quit</h1>
+<div class="accent"></div>
+<p class="verse">Looking unto Jesus the author and finisher of our faith; who for the joy that was set before him endured the cross, despising the shame, and is set down at the right hand of the throne of God.</p>
+<div class="reference">Hebrews 12:2 · KJV</div>
+</section>
+<section class="events">
+<h2>Upcoming <span>Events</span></h2>
+<div class="calendar">
+<script id="subsplash-embed-kdjnf5k" type="text/javascript">
+var target=document.getElementById("subsplash-embed-kdjnf5k");
+var script=document.createElement("script");
+script.type="text/javascript";
+script.onload=function(){subsplashEmbed("+j3kr/lb/ca/+kdjnf5k?embed&branding","https://subsplash.com/","subsplash-embed-kdjnf5k");};
+script.src="https://dashboard.static.subsplash.com/production/web-client/external/embed-1.1.0.js";
+target.parentElement.insertBefore(script,target);
+</script>
+</div>
+</section>
+</main>
 </body>
 </html>
