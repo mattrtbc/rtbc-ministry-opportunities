@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="900">
+<meta http-equiv="refresh" content="60">
 <title>Steadfast Youth | Youth Room Display</title>
 <style>
 :root{--navy:#07172e;--panel:#102a4c;--blue:#087bff;--white:#fff}
@@ -45,5 +45,29 @@ target.parentElement.insertBefore(script,target);
 </div>
 </section>
 </main>
+
+<script>
+// Request a screen wake lock if the TV browser supports it.
+// On older browsers, the one-minute page refresh remains the fallback experiment.
+(function () {
+  var lock = null;
+  var pending = false;
+  function keepScreenAwake() {
+    if (!navigator.wakeLock || document.visibilityState !== "visible" || pending ||
+        (lock && !lock.released)) return;
+    pending = true;
+    navigator.wakeLock.request("screen").then(function (sentinel) {
+      pending = false;
+      lock = sentinel;
+    }, function () {
+      pending = false;
+    });
+  }
+  document.addEventListener("visibilitychange", keepScreenAwake);
+  window.addEventListener("focus", keepScreenAwake);
+  setInterval(keepScreenAwake, 30000);
+  keepScreenAwake();
+}());
+</script>
 </body>
 </html>
